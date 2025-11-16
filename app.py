@@ -21,11 +21,18 @@ def call_url():
         print("Error: API_URL environment variable is not set")
         sys.exit(1)
     
-    print(f"Calling URL: {url}")
+    # Check if POST method should be used (default is GET)
+    use_post = os.getenv('USE_POST', 'false').lower() in ('true', '1', 'yes')
+    method = "POST" if use_post else "GET"
+    
+    print(f"Calling URL: {url} (Method: {method})")
     
     try:
-        # Make the HTTP GET request
-        response = requests.get(url, timeout=10)
+        # Make the HTTP request (POST or GET)
+        if use_post:
+            response = requests.post(url, timeout=10)
+        else:
+            response = requests.get(url, timeout=10)
         
         # Print the response details
         print(f"\nStatus Code: {response.status_code}")

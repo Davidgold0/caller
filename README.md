@@ -78,8 +78,9 @@ Design for failure.
 
 ## Configuration
 
-The app uses the following environment variable:
+The app uses the following environment variables:
 - `API_URL` - The URL to call (required)
+- `USE_POST` - Set to `true` for POST request, `false` for GET (default: `false`)
 
 **Local development:** Set in `.env` file  
 **Railway deployment:** Set in Railway dashboard under "Variables"
